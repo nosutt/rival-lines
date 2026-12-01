@@ -1,2 +1,2 @@
-# rival-lines
+# Switchline
 Train game 

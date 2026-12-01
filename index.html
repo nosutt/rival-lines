@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Derail</title>
+<title>Switchline</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <script>
-window.RL_BUILD = "20261124-0105";
+window.RL_BUILD = "20261201-0051";
 (function () { // check for a newer build: on load, when the page comes back to the front, and every 2 minutes
   function check(onLoad) {
     try {
@@ -183,7 +183,7 @@ div.tilebtn { cursor: default; }
 <body>
 <div id="app">
   <header id="top">
-    <div id="mid"><div id="title">Derail</div><div id="bag"></div><div id="ver" style="font-size:11px;color:#9fbdbb;opacity:.7">version 20261124-0105</div></div>
+    <div id="mid"><div id="title">Switchline</div><div id="bag"></div><div id="ver" style="font-size:11px;color:#9fbdbb;opacity:.7">version 20261201-0051</div></div>
     <div id="chips"></div>
   </header>
   <main id="boardWrap">
@@ -653,7 +653,7 @@ div.tilebtn { cursor: default; }
 
 </script>
 <script>
-/* Derail — page: tile art, board, hands, turns for 2 to 4 players. All motion is driven from JS tickers. */
+/* Switchline — page: tile art, board, hands, turns for 2 to 4 players. All motion is driven from JS tickers. */
 (function () {
   'use strict';
   var E = window.Engine, Bot = window.Bot;
@@ -1206,7 +1206,7 @@ div.tilebtn { cursor: default; }
   function showStart() {
     var np = '';
     [2, 3, 4].forEach(function (n) { np += '<label class="opt" for="np' + n + '"><input type="radio" name="np" id="np' + n + '" value="' + n + '"' + (cfg.n === n ? ' checked' : '') + '><span>' + n + ' players</span></label>'; });
-    sheet('<h1>Derail' + (VARIANT === 'border' ? ': Border' : '') + '</h1><p class="sub">' + (VARIANT === 'border' ? 'Build a city inside a ring of mountains, with half the tiles. Tunnels into the mountains count as stations.' : 'Lay track, steal lines, and finish them with stations.') + '</p>' +
+    sheet('<h1>Switchline' + (VARIANT === 'border' ? ': Border' : '') + '</h1><p class="sub">' + (VARIANT === 'border' ? 'Build a city inside a ring of mountains, with half the tiles. Tunnels into the mountains count as stations.' : 'Lay track, steal lines, and finish them with stations.') + '</p>' +
       (VARIANT === 'border' ? '<h2>Board</h2><div class="opts row">' + ['rect', 'random'].map(function (v) { return '<label class="opt" for="shape_' + v + '"><input type="radio" name="shape" id="shape_' + v + '" value="' + v + '"' + ((cfg.shape || 'rect') === v ? ' checked' : '') + '><span>' + (v === 'rect' ? 'Rectangle' : 'Random shape') + '</span></label>'; }).join('') + '</div><div class="opts" style="margin-top:6px"><label class="opt" for="optSab"><input type="checkbox" id="optSab"' + (cfg.sab === false ? '' : ' checked') + '><span>Sabotage tiles (broken track)</span></label></div>' : '') +
       '<h2>Players</h2><div class="opts row">' + np + '</div><div class="seats">' + seatRows() + '</div><p class="sub">Two or more people share this screen: each hand stays hidden until its owner presses a button. Colours are dealt at random each game.</p>' +
       '<div class="sheetbar"><button type="button" class="btn primary" id="startBtn">Start on this device</button>' + (started ? '<button type="button" class="btn" id="closeBtn">Back to the game</button>' : '') + '</div>' + onlineBlock() + '<h2 style="margin-top:20px">How to play</h2>' + RULES + '<h2 style="margin-top:20px">' + (VARIANT === 'border' ? 'All 53 tiles' : 'All 90 tiles') + '</h2><p class="sub">Every tile in the game and how many there are. Tiles turn around, so a left turn can also point the other way.</p>' + tileGrid());
