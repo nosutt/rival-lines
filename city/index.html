@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <script>
 window.RL_VARIANT = "city";
-window.RL_BUILD = "20261201-0136";
+window.RL_BUILD = "20261201-0144";
 (function () { // check for a newer build: on load, when the page comes back to the front, and every 2 minutes
   function check(onLoad) {
     try {
@@ -161,6 +161,10 @@ table.res tr.tot td { font-family: var(--display); font-weight: 700; font-size: 
 .chip.turn .pts { color: var(--signal); }
 div.tilebtn { cursor: default; }
 .opts.row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts.row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opt span { min-width: 0; }
+@media (max-width: 480px) { .opts.row .opt { padding: 8px 7px; gap: 6px; } }
+@media (max-width: 360px) { .opts.row { grid-template-columns: minmax(0, 1fr); } }
 .seats { display: grid; gap: 6px; margin-top: 8px; }
 .seat { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 11px; background: #e8efea; }
 .seat .sw { width: 14px; height: 26px; border-radius: 7px; border: 2px solid #101c22; flex: none; }
@@ -285,7 +289,7 @@ body.city .sheet .cover { display: block; width: calc(100% + 44px); max-width: n
 <body>
 <div id="app">
   <header id="top">
-    <div id="mid"><div id="title">Switchline: City</div><div id="bag"></div><div id="ver" style="font-size:11px;color:#9fbdbb;opacity:.7">version 20261201-0136</div></div>
+    <div id="mid"><div id="title">Switchline: City</div><div id="bag"></div><div id="ver" style="font-size:11px;color:#9fbdbb;opacity:.7">version 20261201-0144</div></div>
     <div id="chips"></div>
   </header>
   <main id="boardWrap">
@@ -2591,7 +2595,7 @@ window.RL_SQUARES = [["data:image/webp;base64,UklGRpKXAABXRUJQVlA4WAoAAAAQAAAAUw
     var np = '';
     [2, 3, 4].forEach(function (n) { np += '<label class="opt" for="np' + n + '"><input type="radio" name="np" id="np' + n + '" value="' + n + '"' + (cfg.n === n ? ' checked' : '') + '><span>' + n + ' players</span></label>'; });
     sheet((CITY && window.RL_COVER ? '<img class="cover" src="' + window.RL_COVER + '" alt="Switchline: City">' : '<h1>Switchline' + (CITY ? ': City' : VARIANT === 'border' ? ': Border' : '') + '</h1>') + '<p class="sub">' + (CITY ? 'Build a city in the mountains. Landmarks, express lines and a face-up row of tiles.' : VARIANT === 'border' ? 'Build a city inside a ring of mountains, with half the tiles. Tunnels into the mountains count as stations.' : 'Lay track, steal lines, and finish them with stations.') + '</p>' +
-      (MAP ? '<h2>Board</h2><div class="opts row">' + ['rect', 'random'].map(function (v) { return '<label class="opt" for="shape_' + v + '"><input type="radio" name="shape" id="shape_' + v + '" value="' + v + '"' + ((cfg.shape || 'rect') === v ? ' checked' : '') + '><span>' + (v === 'rect' ? 'Rectangle' : 'Random shape') + '</span></label>'; }).join('') + '</div><div class="opts" style="margin-top:6px"><label class="opt" for="optSab"><input type="checkbox" id="optSab"' + (cfg.sab === false ? '' : ' checked') + '><span>Sabotage tiles (broken track)</span></label></div>' : '') +
+      (MAP ? '<h2>Board</h2><div class="opts row two">' + ['rect', 'random'].map(function (v) { return '<label class="opt" for="shape_' + v + '"><input type="radio" name="shape" id="shape_' + v + '" value="' + v + '"' + ((cfg.shape || 'rect') === v ? ' checked' : '') + '><span>' + (v === 'rect' ? 'Rectangle' : 'Random shape') + '</span></label>'; }).join('') + '</div><div class="opts" style="margin-top:6px"><label class="opt" for="optSab"><input type="checkbox" id="optSab"' + (cfg.sab === false ? '' : ' checked') + '><span>Sabotage tiles (broken track)</span></label></div>' : '') +
       '<h2>Players</h2><div class="opts row">' + np + '</div><div class="seats">' + seatRows() + '</div><p class="sub">Two or more people share this screen: each hand stays hidden until its owner presses a button. Colours are dealt at random each game.</p>' +
       '<div class="sheetbar"><button type="button" class="btn primary" id="startBtn">Start on this device</button>' + (started ? '<button type="button" class="btn" id="closeBtn">Back to the game</button>' : '') + '</div>' + onlineBlock() + '<h2 style="margin-top:20px">How to play</h2>' + RULES + '<h2 style="margin-top:20px">' + (MAP ? 'All 53 tiles' : 'All 90 tiles') + '</h2><p class="sub">Every tile in the game and how many there are. Tiles turn around, so a left turn can also point the other way.</p>' + tileGrid());
   }
