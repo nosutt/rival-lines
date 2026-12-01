@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <script>
 window.RL_VARIANT = "city";
-window.RL_BUILD = "20261201-0104";
+window.RL_BUILD = "20261201-0107";
 (function () { // check for a newer build: on load, when the page comes back to the front, and every 2 minutes
   function check(onLoad) {
     try {
@@ -282,7 +282,7 @@ body.city #market .tilebtn.mk:not(.off) { outline: 3px solid var(--signal); outl
 <body>
 <div id="app">
   <header id="top">
-    <div id="mid"><div id="title">Switchline: City</div><div id="bag"></div><div id="ver" style="font-size:11px;color:#9fbdbb;opacity:.7">version 20261201-0104</div></div>
+    <div id="mid"><div id="title">Switchline: City</div><div id="bag"></div><div id="ver" style="font-size:11px;color:#9fbdbb;opacity:.7">version 20261201-0107</div></div>
     <div id="chips"></div>
   </header>
   <main id="boardWrap">
@@ -2178,6 +2178,7 @@ window.RL_SQUARES = [["data:image/webp;base64,UklGRpKXAABXRUJQVlA4WAoAAAAQAAAAUw
 
   function renderBoard() {
     var A = S.an, sh = '', tl = '', dc = '', lbs = '', cvs = '', labelAt = {};
+    var expLead = null; if (S.rules && S.rules.express) S.lines.forEach(function (l) { if (l.ex && (!expLead || l.track > expLead.track || (l.track === expLead.track && l.pts > expLead.pts))) expLead = l; }); // same pick as the end-of-game award
     A.lines.forEach(function (L) {
       if (!L.locked) return;
       var cx = 0, cy = 0, best = null, bd = 1e9; L.cells.forEach(function (c) { cx += c.x; cy += c.y; }); cx /= L.cells.length; cy /= L.cells.length;
@@ -2188,7 +2189,7 @@ window.RL_SQUARES = [["data:image/webp;base64,UklGRpKXAABXRUJQVlA4WAoAAAAQAAAAUw
       var k = E.key(e.x, e.y), px = e.x * W, py = e.y * H; curCover = CITY ? '' : null; var g = paintTile(viewOf(S.board, A, e, override.owner, override.unlock)), L = labelAt[k]; if (curCover) cvs += '<g transform="translate(' + px + ' ' + py + ')">' + curCover + '</g>'; curCover = null;
       if (L && !override.unlock.has(k)) {
         var rec = S.lines[(+L.label) - 1];
-        if (rec) { var txt = rec.track + '×' + Math.max(1, rec.platforms) + '=' + rec.pts, tw = 11 + txt.length * 5.6; var lab = '<rect x="4.5" y="4.5" width="' + tw + '" height="15" rx="7.5" fill="#fff" stroke="' + DEEP[L.owner] + '" stroke-width="2.2"/><text class="lbl" x="' + (4.5 + tw / 2) + '" y="15.6" font-size="10.5" text-anchor="middle" fill="' + INK + '">' + txt + '</text>'; }
+        if (rec) { var txt = rec.track + '×' + Math.max(1, rec.platforms) + '=' + rec.pts, tw = 11 + txt.length * 5.6; var lab = '<rect x="4.5" y="4.5" width="' + tw + '" height="15" rx="7.5" fill="#fff" stroke="' + DEEP[L.owner] + '" stroke-width="2.2"/><text class="lbl" x="' + (4.5 + tw / 2) + '" y="15.6" font-size="10.5" text-anchor="middle" fill="' + INK + '">' + txt + '</text>'; if (rec === expLead) lab += '<rect x="4.5" y="21.5" width="52" height="13" rx="6.5" fill="' + DEEP[L.owner] + '" stroke="#fff" stroke-width="1.4"/><text class="lbl" x="30.5" y="31" font-size="8.6" letter-spacing=".6" text-anchor="middle" fill="#fff">EXPRESS</text>'; }
         if (rec) { if (CITY) lbs += '<g transform="translate(' + px + ' ' + py + ')">' + lab + '</g>'; else g += lab; }
       }
       sh += '<rect x="' + (px + 1.5) + '" y="' + (py + 4.5) + '" width="97" height="59" rx="8"/>';
