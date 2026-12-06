@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <script>
 window.RL_VARIANT = "city";
-window.RL_BUILD = "20261201-0150";
+window.RL_BUILD = "20261206-0323";
 (function () { // check for a newer build: on load, when the page comes back to the front, and every 2 minutes
   function check(onLoad) {
     try {
@@ -292,7 +292,7 @@ html, body.city { overflow-x: hidden; overscroll-behavior-x: none; }
 <body>
 <div id="app">
   <header id="top">
-    <div id="mid"><div id="title">Switchline: City</div><div id="bag"></div><div id="ver" style="font-size:11px;color:#9fbdbb;opacity:.7">version 20261201-0150</div></div>
+    <div id="mid"><div id="title">Switchline: City</div><div id="bag"></div><div id="ver" style="font-size:11px;color:#9fbdbb;opacity:.7">version 20261206-0323</div></div>
     <div id="chips"></div>
   </header>
   <main id="boardWrap">
@@ -1417,7 +1417,7 @@ window.RL_SQUARES = [["data:image/webp;base64,UklGRpKXAABXRUJQVlA4WAoAAAAQAAAAUw
     var m = L[(seed >>> 0) % L.length], w = 86, h = 51;
     return '<image href="' + lawn() + '" x="0" y="0" width="100" height="62" pointer-events="none"/><image href="' + m.u + '" x="' + (50 - w / 2) + '" y="' + (31 - h / 2) + '" width="' + w + '" height="' + h + '" preserveAspectRatio="none" pointer-events="none"/>';
   }
-  var TKC = {}, TBASE = {}, KP = 4;
+  var TKC = {}, TBASE = {}, KP = 4; var JR = 16; // how far a junction's branch curves into the main line (tile units; the trains use the same)
   function stripDraw(g, im, a, b, th, from) { // a straight run of the painted strip from a to b (tile units)
     var sw = im.naturalWidth, sh = im.naturalHeight, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), sx = (from || 0) / 100 * sw;
     g.save(); g.translate(a[0] * KP, a[1] * KP); g.rotate(Math.atan2(dy, dx)); g.drawImage(im, sx, 0, Math.min(sw - sx, L / 100 * sw), sh, 0, -th * KP / 2, L * KP, th * KP); g.restore();
@@ -1439,8 +1439,8 @@ window.RL_SQUARES = [["data:image/webp;base64,UklGRpKXAABXRUJQVlA4WAoAAAAQAAAAUw
     var half = { 0: [[0, 31], [50, 31]], 1: [[50, 0], [50, 31]], 2: [[50, 31], [100, 31]], 3: [[50, 31], [50, 62]] };
     if (piece === 'h') H(); else if (piece === 'v') V();
     else if (piece === 'curve') stripCurve(g, im, [0, 31], [50, 31], [50, 62], th);
-    else if (piece === 'tdown') { stripDraw(g, im, half[3][0], half[3][1], th); H(); }
-    else if (piece === 'tleft') { stripDraw(g, im, half[0][0], half[0][1], th); V(); }
+    else if (piece === 'tdown') { var r = JR; stripDraw(g, im, [50, 62], [50, 31 + r], th); stripCurve(g, im, [50, 31 + r], [50, 31], [50 - r, 31], th); stripCurve(g, im, [50, 31 + r], [50, 31], [50 + r, 31], th); H(); } // a junction: the branch eases into the main line both ways
+    else if (piece === 'tleft') { var r2 = JR; stripDraw(g, im, [0, 31], [50 - r2, 31], th); stripCurve(g, im, [50 - r2, 31], [50, 31], [50, 31 - r2], th); stripCurve(g, im, [50 - r2, 31], [50, 31], [50, 31 + r2], th); V(); }
     else if (piece === 'cross') { V(); H(); }
     else if (/^p[0-3]+$/.test(piece)) piece.slice(1).split('').forEach(function (d) { stripDraw(g, im, half[d][0], half[d][1], th); }); // cobble paths, centre to each edge
     return (TBASE[key] = c);
@@ -2004,7 +2004,7 @@ window.RL_SQUARES = [["data:image/webp;base64,UklGRpKXAABXRUJQVlA4WAoAAAAQAAAAUw
         else if (dout === null) seg(edgePt(c, din), C);
         else if (((din + 2) & 3) === dout) seg(edgePt(c, din), edgePt(c, dout));
         else if (opens === 2) quad(edgePt(c, din), C, edgePt(c, dout));
-        else { seg(edgePt(c, din), C); seg(C, edgePt(c, dout)); }
+        else { var JR = 16, P1 = [C[0] + E.DX[din] * JR, C[1] + E.DY[din] * JR], P2 = [C[0] + E.DX[dout] * JR, C[1] + E.DY[dout] * JR]; seg(edgePt(c, din), P1); quad(P1, C, P2); seg(P2, edgePt(c, dout)); } // a junction: ease round the same small curve the track has
         if (c.mk) stopIdx.push(Math.min(pts.length - 1, Math.floor((i0 + pts.length - 1) / 2)));
       }
       if (B.d !== null) seg(edgePt(B.c, B.d, 0), edgePt(B.c, B.d, B.ext));
